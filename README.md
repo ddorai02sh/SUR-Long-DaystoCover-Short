@@ -24,28 +24,28 @@ A Korean equity long–short research project combining earnings-forecast revisi
 
 Minimum-variance weights can concentrate capital in names with low estimated volatility but limited turnover. We therefore examined three separate decisions:
 
-| Decision | Research approach |
+| <sub>Decision</sub> | <sub>Research approach</sub> |
 |---|---|
-| Which stocks? | SUR identifies unusually strong EPS forecast upgrades; DTC measures short interest relative to trading activity. |
-| How much capital? | Blend covariance-based weights with square-root average daily traded-value weights. |
-| Can the orders be absorbed? | Estimate order capacity by capital per leg, daily ADV limit and execution horizon. |
+| <sub>Which stocks?</sub> | <sub>SUR identifies unusually strong EPS forecast upgrades; DTC measures short interest relative to trading activity.</sub> |
+| <sub>How much capital?</sub> | <sub>Blend covariance-based weights with square-root average daily traded-value weights.</sub> |
+| <sub>Can the orders be absorbed?</sub> | <sub>Estimate order capacity by capital per leg, daily ADV limit and execution horizon.</sub> |
 
 ![Selection, allocation and execution](assets/strategy_map.svg)
 
 ## Strategy at a glance
 
-| Component | Final v8 rules |
+| <sub>Component</sub> | <sub>Final v8 rules</sub> |
 |---|---|
-| Long universe | Common shares in the top 30% by market capitalization, subject to trading-availability conditions |
-| Long signal | Top 10% by SUR: one-month EPS forecast revision divided by that stock's trailing revision volatility |
-| Short universe | Historical KOSPI200 constituents; exclude overheated names and long holdings |
-| Short signal | Top 10% by days-to-cover: lagged short-interest ratio divided by 21-day average turnover |
-| Rebalancing | Monthly, with 2× retention bands for existing holdings |
-| Risk estimate | 252-day Ledoit–Wolf correlation × EWMA volatility, 20-trading-day half-life |
-| Weights | Minimum-variance-based weights mixed with √ADV21 weights; liquidity mix 0.65 long / 0.70 short |
-| Industry controls | At most three short names per industry; 30% target weight cap on each leg |
-| Exposure | 100% long / 100% short at entry when shorting is permitted; 100% long-only during bans |
-| Stop and costs | Short +30% close trigger, cover at the next close; 25bp one-way trading cost, 3% annual borrow, CD91 proceeds rebate |
+| <sub>Long universe</sub> | <sub>Common shares in the top 30% by market capitalization, subject to trading-availability conditions</sub> |
+| <sub>Long signal</sub> | <sub>Top 10% by SUR: one-month EPS forecast revision divided by that stock's trailing revision volatility</sub> |
+| <sub>Short universe</sub> | <sub>Historical KOSPI200 constituents; exclude overheated names and long holdings</sub> |
+| <sub>Short signal</sub> | <sub>Top 10% by days-to-cover: lagged short-interest ratio divided by 21-day average turnover</sub> |
+| <sub>Rebalancing</sub> | <sub>Monthly, with 2× retention bands for existing holdings</sub> |
+| <sub>Risk estimate</sub> | <sub>252-day Ledoit–Wolf correlation × EWMA volatility, 20-trading-day half-life</sub> |
+| <sub>Weights</sub> | <sub>Minimum-variance-based weights mixed with √ADV21 weights; liquidity mix 0.65 long / 0.70 short</sub> |
+| <sub>Industry controls</sub> | <sub>At most three short names per industry; 30% target weight cap on each leg</sub> |
+| <sub>Exposure</sub> | <sub>100% long / 100% short at entry when shorting is permitted; 100% long-only during bans</sub> |
+| <sub>Stop and costs</sub> | <sub>Short +30% close trigger, cover at the next close; 25bp one-way trading cost, 3% annual borrow, CD91 proceeds rebate</sub> |
 
 The inverse-covariance solution is clipped at zero and renormalized; it is not an exact nonnegative-constrained QP. Industry weight caps are relaxed when the candidate industry count makes the stated cap infeasible. [Formulas and implementation →](docs/STRATEGY.md)
 
@@ -53,11 +53,11 @@ The inverse-covariance solution is clipped at zero and renormalized; it is not a
 
 **Holding period:** January 2017–August 2026, 116 months: 86 short-active months and 30 long-only months.
 
-| Same signals, different weighting | CAGR | Sharpe | Annual volatility | Monthly MDD |
+| <sub>Same signals, different weighting</sub> | <sub>CAGR</sub> | <sub>Sharpe</sub> | <sub>Annual volatility</sub> | <sub>Monthly MDD</sub> |
 |---|---:|---:|---:|---:|
-| Equal-weight baseline | 21.66% | 1.082 | 17.60% | −20.12% |
-| Minimum-variance baseline | 23.61% | **1.476** | **13.58%** | **−11.21%** |
-| **Final liquidity blend** | **26.81%** | **1.254** | 18.70% | −18.92% |
+| <sub>Equal-weight baseline</sub> | <sub>21.66%</sub> | <sub>1.082</sub> | <sub>17.60%</sub> | <sub>−20.12%</sub> |
+| <sub>Minimum-variance baseline</sub> | <sub>23.61%</sub> | <sub>**1.476**</sub> | <sub>**13.58%**</sub> | <sub>**−11.21%**</sub> |
+| <sub>**Final liquidity blend**</sub> | <sub>**26.81%**</sub> | <sub>**1.254**</sub> | <sub>18.70%</sub> | <sub>−18.92%</sub> |
 
 Returns include dividends and modeled costs; Sharpe deducts CD91. MDD includes initial NAV=1. The archived first-month-end convention gives −11.02% for the minimum-variance baseline; the original CSV is preserved and both definitions are checked.
 
@@ -77,10 +77,10 @@ These are archived equal-weight stock-basket diagnostics, not the after-cost por
 
 At **KRW 100bn per leg**, a daily limit of **10% of 21-day ADV**, and **five trading days**:
 
-| Archived capacity study | Overall | Long orders | Short orders |
+| <sub>Archived capacity study</sub> | <sub>Overall</sub> | <sub>Long orders</sub> | <sub>Short orders</sub> |
 |---|---:|---:|---:|
-| MV baseline | 50.7% | 49.4% | 54.7% |
-| **Final blend** | **81.0%** | **81.2%** | **80.2%** |
+| <sub>MV baseline</sub> | <sub>50.7%</sub> | <sub>49.4%</sub> | <sub>54.7%</sub> |
+| <sub>**Final blend**</sub> | <sub>**81.0%**</sub> | <sub>**81.2%**</sub> | <sub>**80.2%**</sub> |
 
 ![Capacity by capital per leg](assets/capacity.png)
 
@@ -92,12 +92,12 @@ The archived attribution experiment replaces selected names with peers matched o
 
 ![Factor-selection attribution](assets/attribution.png)
 
-| Final weighting retained | Actual / median control Sharpe |
+| <sub>Final weighting retained</sub> | <sub>Actual / median control Sharpe</sub> |
 |---|---:|
-| Actual SUR + DTC selections | **1.254** |
-| SUR selections replaced | 0.786 |
-| DTC selections replaced | 0.863 |
-| Both selections replaced | 0.280 |
+| <sub>Actual SUR + DTC selections</sub> | <sub>**1.254**</sub> |
+| <sub>SUR selections replaced</sub> | <sub>0.786</sub> |
+| <sub>DTC selections replaced</sub> | <sub>0.863</sub> |
+| <sub>Both selections replaced</sub> | <sub>0.280</sub> |
 
 There are 200 trials per comparison and seven comparison types. Exact sector weights and beta are not identical. This is retrospective attribution, not causal alpha decomposition or independent OOS. Recent DTC replacement evidence is weaker: signal months from 2022 onward have HAC t≈1.43 and p≈0.153. [Validation design →](docs/VALIDATION.md)
 
@@ -163,17 +163,17 @@ Prepare the 15 files documented in [Data](docs/DATA.md). The [licensed-data note
 
 ## Files and research notes
 
-| Resource | Purpose |
+| <sub>Resource</sub> | <sub>Purpose</sub> |
 |---|---|
-| [Strategy report](reports/Strategy_Report.pdf) | Supplied final report, 26 pages, Korean original |
-| [Final presentation](reports/Final_Presentation.pdf) | Supplied final slides, 33 pages, original PDF |
-| [Research brief](reports/research_brief.pdf) | Four-page summary of the reviewed aggregate results |
-| [Strategy](docs/STRATEGY.md) | Signals, weighting, costs and implementation |
-| [Sensitivity](docs/SENSITIVITY.md) | Archived grids, selected rules and limits of inference |
-| [Validation](docs/VALIDATION.md) | Matched controls, capacity estimates and weaker recent evidence |
-| [Decisions](docs/DECISIONS.md) | Alternatives, trade-offs and unresolved questions |
-| [Limitations](docs/LIMITATIONS.md) | Data timing, execution, borrow and selection risks |
-| [Source notes](docs/SOURCE_NOTES.md) | Original artifacts versus new portfolio presentation |
+| <sub>[Strategy report](reports/Strategy_Report.pdf)</sub> | <sub>Supplied final report, 26 pages, Korean original</sub> |
+| <sub>[Final presentation](reports/Final_Presentation.pdf)</sub> | <sub>Supplied final slides, 33 pages, original PDF</sub> |
+| <sub>[Research brief](reports/research_brief.pdf)</sub> | <sub>Four-page summary of the reviewed aggregate results</sub> |
+| <sub>[Strategy](docs/STRATEGY.md)</sub> | <sub>Signals, weighting, costs and implementation</sub> |
+| <sub>[Sensitivity](docs/SENSITIVITY.md)</sub> | <sub>Archived grids, selected rules and limits of inference</sub> |
+| <sub>[Validation](docs/VALIDATION.md)</sub> | <sub>Matched controls, capacity estimates and weaker recent evidence</sub> |
+| <sub>[Decisions](docs/DECISIONS.md)</sub> | <sub>Alternatives, trade-offs and unresolved questions</sub> |
+| <sub>[Limitations](docs/LIMITATIONS.md)</sub> | <sub>Data timing, execution, borrow and selection risks</sub> |
+| <sub>[Source notes](docs/SOURCE_NOTES.md)</sub> | <sub>Original artifacts versus new portfolio presentation</sub> |
 
 ## Team and contribution
 
