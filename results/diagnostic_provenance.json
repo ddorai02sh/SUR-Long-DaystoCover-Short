@@ -1,0 +1,15 @@
+{
+  "source": "Previously supplied local final_v8 research outputs",
+  "new_security_level_experiments": false,
+  "sensitivity_rows": 44,
+  "blend_pairs": 11,
+  "anchored_configurations": 66,
+  "anchored_labels": "Generic Cxx IDs follow source row order; v5-v8 reference variants retain descriptive labels.",
+  "source_sha256": {
+    "sensitivity.csv": "be79f22246b4dbdc83a4833a28670fba38b5cefe47363d9c3b9ab1c53c2c8cf3",
+    "checks/blend_sens.csv": "666d99022be48bf549b9a5ea0ee2d28130963a9dfaac97dfaf74ee84e21a3698",
+    "quintiles.csv": "6efc20fa3a072f8cfa6b8ad25403b6837564a934ff8b86567fce149d0db11a6e",
+    "ppt_assets/quintile_dtc.csv": "e52700ec2eef8ee32b0316465f2d24c129737c7c7a0c1e6b751152ee5a63e208",
+    "feedback/anchored_v8.csv": "6bc26f800fd25dcda5554ddff181508bb799cab3837ccfff46cc64153190dc88"
+  }
+}

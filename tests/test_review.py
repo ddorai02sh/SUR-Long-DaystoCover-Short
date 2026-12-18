@@ -3,6 +3,7 @@ from pathlib import Path
 import importlib.util
 import json
 import math
+import re
 import sys
 import unittest
 
@@ -89,6 +90,46 @@ class ReviewTests(unittest.TestCase):
                 if cell["cell_type"] == "code":
                     for output in cell.get("outputs", []):
                         self.assertNotEqual(output.get("output_type"), "error")
+
+    def test_parameter_grid_has_baselines_and_finite_values(self):
+        rows=review.records('results/parameter_sensitivity.csv')
+        self.assertEqual(len(rows),44)
+        groups={r['parameter'] for r in rows}
+        self.assertEqual(len(groups),11)
+        for group in groups:
+            sample=[r for r in rows if r['parameter']==group]
+            defaults=[r for r in sample if r['is_default']=='true']
+            self.assertEqual(len(defaults),1)
+            self.assertAlmostEqual(float(defaults[0]['Sharpe']),1.2539423339398252)
+        self.assertTrue(all(math.isfinite(float(r[k])) for r in rows for k in ('Sharpe','CAGR','MDD')))
+
+    def test_blend_grid_has_eleven_unique_pairs(self):
+        rows=review.records('results/blend_sensitivity.csv')
+        self.assertEqual(len(rows),11)
+        self.assertEqual(len({(r['long_blend'],r['short_blend']) for r in rows}),11)
+        baseline=next(r for r in rows if float(r['long_blend'])==.65 and float(r['short_blend'])==.70)
+        self.assertGreater(float(baseline['long_capacity']),.8)
+        self.assertGreater(float(baseline['short_capacity']),.8)
+
+    def test_anchored_table_is_the_saved_sixty_six(self):
+        rows=review.records('results/anchored_comparison.csv')
+        self.assertEqual(len(rows),66)
+        self.assertEqual(len({r['configuration_id'] for r in rows}),66)
+        selected=next(r for r in rows if r['label']=='Final v8 liquidity blend')
+        self.assertAlmostEqual(float(selected['S3']),1.3670001945893233)
+
+    def test_reader_facing_markdown_is_english(self):
+        for path in ROOT.rglob('*.md'):
+            self.assertIsNone(re.search(r'[\uac00-\ud7a3]',path.read_text(encoding='utf-8')),str(path))
+
+    def test_notebook_narrative_is_english(self):
+        for path in (ROOT/'notebooks').glob('*.ipynb'):
+            nb=json.loads(path.read_text(encoding='utf-8'))
+            self.assertEqual(nb['metadata']['authors'][0]['name'],'Seohyun Jang')
+            for cell in nb['cells']:
+                if cell['cell_type']=='markdown':
+                    source=''.join(cell['source']) if isinstance(cell['source'],list) else cell['source']
+                    self.assertIsNone(re.search(r'[\uac00-\ud7a3]',source),str(path))
 
 
 if __name__ == "__main__":

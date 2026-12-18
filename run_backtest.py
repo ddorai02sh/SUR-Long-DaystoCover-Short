@@ -18,6 +18,15 @@ REQUIRED = (
     "industry_fill.csv",
 )
 
+# Keep the shared engine unchanged while presenting its output keys in English.
+METRIC_NAMES = {
+    "누적": "cumulative_return", "CAGR": "CAGR", "연변동성": "annual_volatility",
+    "Sharpe(CD91차감)": "sharpe_cd91", "Sortino": "Sortino", "MDD": "MDD",
+    "MDD구간(신호월)": "mdd_interval_signal_months", "최악의달": "worst_month",
+    "최고의달": "best_month", "월승률(>0)": "positive_month_fraction",
+    "Calmar": "Calmar", "개월": "months",
+}
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -48,7 +57,7 @@ def main() -> int:
     if not stops.empty:
         stops.to_csv(output / "stop_events.csv", index=False, encoding="utf-8-sig")
     # Convert NumPy scalar values before JSON serialization.
-    serial = {key: value.item() if hasattr(value, "item") else value
+    serial = {METRIC_NAMES.get(key, key): value.item() if hasattr(value, "item") else value
               for key, value in summary.items()}
     (output / "performance.json").write_text(
         json.dumps(serial, ensure_ascii=False, indent=2, default=str), encoding="utf-8")

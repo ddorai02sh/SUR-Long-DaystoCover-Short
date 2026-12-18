@@ -1,66 +1,64 @@
-# 신호에서 포트폴리오까지
+# From signal to portfolio
 
-## 1. 신호: 무엇을 사고팔 것인가
+## 1. Stock-selection signals
 
-### 롱 — 이례적인 이익 전망 상향
+### Long: unusually strong earnings-forecast upgrades
 
-SUR은 최근 EPS 전망 상향이 그 기업의 평소 전망 변화에 비해 얼마나 큰지를 측정합니다.
+~~~text
+SUR(i,t) = one-month EPS forecast revision(i,t)
+           / trailing 12-month standard deviation of that stock's revisions
+~~~
 
-```text
-SUR(i,t) = EPS 전망 1개월 변화율(i,t)
-           / 최근 12개월 EPS 전망 변화율의 표준편차(i,t)
-```
+The numerator is a change in analyst forecasts, not realized earnings. The denominator is the stock's own revision history, not cross-sectional dispersion. SUR does not subtract the historical mean, so it is not a conventional time-series z-score.
 
-분자는 EPS의 실제 확정 실적이 아니라 **애널리스트 전망의 변화율**입니다. 분모는 다른 기업들의 횡단면 표준편차가 아니라 자기 과거 변화율의 표준편차입니다. 따라서 단순 리비전 크기 순위와는 달라질 수 있습니다. 평균을 빼는 일반적인 시계열 z-score와도 같은 산식이 아닙니다.
+- Common shares in the top 30% by market cap, subject to trading-availability checks.
+- Monthly cross-sectional 1%/99% winsorization: clip to boundary values, do not delete observations.
+- At least eight observations in the trailing 12 months; the current month is included.
+- FY1 in January–October, FY2 in November–December. This fixed switch does not equalize forecast maturity.
+- Top 10% selection; 2× retention band for existing holdings.
 
-- 보통주 시총 상위 30%와 거래 가능성 조건을 사용합니다.
-- 월별 유니버스 내 변화율을 1%·99% 분위 경계로 윈저라이징합니다. 관측치를 삭제하는 절사가 아닙니다.
-- 12개월 표준편차 계산에 당월이 포함되며 최소 8개월 관측치를 요구합니다.
-- 1~10월은 FY1, 11~12월은 FY2를 사용합니다. 고정 전환 규칙이지 모든 시점의 전망 만기를 같게 만든다는 뜻은 아닙니다.
-- 상위 10%를 후보로 하고 기존 종목에는 2배 순위 밴드를 적용합니다.
+### Short: short interest relative to trading activity
 
-### 숏 — 거래 규모 대비 누적된 공매도
+~~~text
+DTC ranking signal = short-interest ratio lagged by three trading days
+                     / 21-day average trading turnover
+~~~
 
-```text
-DTC 순위 신호 = 3거래일 지연한 공매도 잔고비율
-                / 최근 21거래일 평균 거래 회전율
-```
+Turnover is approximated with traded value divided by market capitalization; source units must be consistent. The engine ranks the resulting signal. High DTC can indicate liquidation burden and accumulated positioning, but does not directly reveal conviction and can also imply squeeze risk.
 
-회전율은 거래대금을 시가총액으로 나눈 근사치이며 원자료 단위의 일관성을 확인해야 합니다. 코드는 이 값을 횡단면 순위로 사용합니다. 높은 DTC는 청산 부담과 포지션 누적을 나타낼 수 있으나 투자자의 '확신'을 직접 관측하는 것은 아니며 숏 스퀴즈 위험도 있습니다.
+- Historical KOSPI200 constituents; KOSDAQ150 membership is not a filter.
+- Exclude overheated stocks and names already selected for the long leg.
+- Top 10%, 2× retention band, at most three short names per industry.
 
-- 숏은 당시 KOSPI200 종목만 사용하며 KOSDAQ150 조건은 사용하지 않습니다.
-- 과열종목과 롱 편입 종목을 제외합니다.
-- 상위 10%, 기존 종목 2배 밴드, 업종당 최대 3종목입니다.
+## 2. Capital allocation
 
-## 2. 비중: 얼마나 담을 것인가
+~~~text
+Sigma(i,j) = LW correlation(i,j) × EWMA volatility(i) × EWMA volatility(j)
+raw solution = inverse(Sigma) × ones
+MV-based weights = clip negative entries to zero, then normalize
 
-```text
-Sigma(i,j) = LW 상관(i,j) × EWMA 변동성(i) × EWMA 변동성(j)
+liquidity weight(i) = sqrt(ADV21(i)) / sum_j sqrt(ADV21(j))
+final weights = (1-a) × MV-based weights + a × liquidity weights
+~~~
 
-원래 해 = inverse(Sigma) × 1
-MV 기반 비중 = 원래 해의 음수 항을 0으로 자른 뒤 합이 1이 되도록 정규화
+Correlation uses 252 trading days. Volatility uses exponential weighting with a 20-trading-day half-life. The liquidity coefficient is 0.65 for long and 0.70 for short. Industry weights are redistributed toward a 30% cap on each leg.
 
-유동성 비중(i) = sqrt(ADV21(i)) / sum_j sqrt(ADV21(j))
-최종 비중 = (1-a) × MV 기반 비중 + a × 유동성 비중
-```
+Implementation caveats:
 
-LW 상관은 252거래일, 변동성은 반감 20거래일 지수가중으로 추정합니다. 혼합계수는 롱 0.65, 숏 0.70입니다. 혼합 후 양쪽 다리 각각 업종 비중 30%를 목표로 재배분합니다.
+1. Clipping and renormalizing the inverse-covariance solution is not the exact solution to a nonnegative-constrained minimum-variance QP.
+2. The engine relaxes the industry cap to max(configured cap, 1 / available industry count) when the requested constraint is infeasible.
 
-두 가지 구현상 주의점이 있습니다.
+## 3. Execution and P&L assumptions
 
-1. 음수 해를 잘라 재정규화하는 방식은 비음수 제약 최소분산 QP의 엄밀한 최적해가 아닙니다.
-2. 후보의 업종 수가 부족하면 업종 상한은 `max(30%, 1/업종 수)`로 완화됩니다. 불가능한 제약을 항상 만족한다고 주장하지 않습니다.
+- Month-end signal; enter/exit at the next trading day's close.
+- Enter 100% long / 100% short when shorting is permitted.
+- Long-only at 100% during short-selling bans.
+- A short that closes at least 30% above entry triggers covering at the next close. This does not cap realized loss at 30%.
+- Trading cost: 25bp one way. Borrow: 3% annually. Short proceeds earn modeled CD91.
+- Holding-period returns include dividends via adjusted total-return prices.
 
-## 3. 실행: 어떤 조건에서 성과가 계산되는가
+The return engine assumes full target-weight execution. ADV-based capacity is a separate diagnostic; unfilled orders and delayed fills are not incorporated into the NAV path.
 
-- 월말 신호 다음 거래일 종가로 진입·청산합니다.
-- 리밸런싱 시 롱 100%·숏 100%입니다. 가격 변화와 손절 이후에도 계속 net 0%라는 뜻은 아닙니다.
-- 공매도 금지 기간에는 롱 100%만 보유합니다. 따라서 전체 표본은 순수 시장중립 운용만의 성과가 아닙니다.
-- 숏의 종가가 진입가 대비 30% 이상 상승하면 다음 거래일 종가에 환매합니다. 손실이 30%에서 확정적으로 제한된다는 뜻은 아닙니다.
-- 편도 매매비용 25bp, 연 3% 대차비용, CD91 숏 매도대금 이자를 가정합니다.
+## 4. Why the final blend?
 
-수익률 엔진은 목표 포트폴리오의 전량 체결을 가정합니다. 거래대금 기반 체결 가능성 추정은 별도 진단이며, 해당 미체결을 수익률 경로에 다시 반영하지 않았습니다.
-
-## 4. 왜 이 포트폴리오를 택했는가
-
-최소분산만 사용한 비교 전략의 Sharpe가 최종 혼합보다 높습니다. 하지만 거래가 적은 종목에 비중이 몰려 규모가 커질수록 주문 소화가 어려워질 수 있습니다. 최종 혼합은 '가장 높은 Sharpe'가 아니라 **성과·집중·거래 가능성의 절충**으로 읽어야 합니다. 이 선택의 일반화 가능성은 별도 미관측 기간과 실제 실행 자료로 검증해야 합니다.
+The minimum-variance baseline has higher historical Sharpe than the final blend. The final design is a return–risk–capacity compromise, not a universal maximum-Sharpe solution. Its generalization requires frozen rules, genuinely unseen observations and realistic execution/borrow validation.

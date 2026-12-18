@@ -1,53 +1,55 @@
-# 성과와 신호 검증의 해석
+# Validation: separate the questions
 
-## 검증 질문을 분리한다
-
-| 질문 | 확인하는 자료 | 이 자료만으로 알 수 없는 것 |
+| Question | Evidence included | Not established by that evidence |
 |---|---|---|
-| 신호에 정보가 있는가? | 신호 순위와 이후 수익률, 매칭 대조군 | 독립 외표본에서의 재현 |
-| 비중이 성과를 바꾸는가? | 동일 신호의 동일가중·MV·혼합 비교 | 특정 방식의 미래 우월성 |
-| 거래가 가능한가? | ADV 기반 3·5일 주문 소화 추정 | 실제 호가·대차·체결 손익 |
-| 숫자가 다시 계산되는가? | 집계 CSV와 자동 테스트 | 원천 데이터 자체의 시점 정확성 |
+| Are the signals informative? | Quintile diagnostics and matched controls | Independent future performance |
+| Does weighting matter? | Equal, MV and liquidity-blend comparisons | Future superiority of one algorithm |
+| Can the orders be absorbed? | ADV-based 3/5-day capacity estimates | Actual fills, borrow or execution P&L |
+| Do saved numbers reconcile? | CSV audits and automated tests | Correct point-in-time source data |
 
-## 동일 신호의 비중 비교
+## Weighting comparison
 
-최종 혼합은 CAGR 26.81%, Sharpe 1.254, 연 변동성 18.70%, 월간 NAV 기준 MDD −18.92%입니다. 최소분산 비교의 Sharpe는 1.476으로 더 높습니다. 따라서 '최종 혼합이 위험조정 성과까지 모두 개선했다'고 해석하면 안 됩니다.
+The final blend has CAGR 26.81%, Sharpe 1.254, annual volatility 18.70% and monthly MDD −18.92%. Minimum variance has higher Sharpe, 1.476. The final design did not improve every dimension.
 
-MDD 정의도 명시합니다. 기존 집계 코드는 첫 월말 NAV를 최초 고점으로 삼았습니다. 이 저장소의 `review.performance()`는 초기 자본 NAV=1을 포함합니다. 최소분산의 MDD는 이 차이로 −11.02%에서 −11.21%가 되며 최종 혼합의 −18.92%는 그대로입니다. 원래 CSV는 수정하지 않고 두 정의를 테스트로 대조합니다.
+MDD conventions differ. The legacy summary starts its running peak at the first observed month-end NAV. The review also includes initial NAV=1. Minimum-variance MDD is −11.02% under the legacy convention and −11.21% with initial capital; final-blend MDD is unchanged. Original CSVs remain unmodified.
 
-## 팩터가 비중에 희석되는가?
+## Does weighting erase selection information?
 
-기존 사후 실험은 실제 선택 종목을 업종·규모·유동성이 비슷한 종목으로 바꾸고 같은 비중 규칙을 적용했습니다. 비교별 200회, 7개 비교 유형을 합쳐 1,400개 대조군 결과가 저장되어 있습니다.
+The archived experiment replaces actual selections with peers matched on industry, size and ADV while retaining the weighting algorithm. There are 200 trials per comparison and seven comparison types, totaling 1,400 control results.
 
-| 최종 혼합 규칙을 유지한 비교 | Sharpe |
+| Final weighting retained | Actual / median control Sharpe |
 |---|---:|
-| 실제 SUR·DTC 선택 | 1.254 |
-| SUR만 치환한 대조군 중앙값 | 0.786 |
-| DTC만 치환한 대조군 중앙값 | 0.863 |
-| 둘 다 치환한 대조군 중앙값 | 0.280 |
+| Actual SUR and DTC | 1.254 |
+| Replace SUR only | 0.786 |
+| Replace DTC only | 0.863 |
+| Replace both | 0.280 |
 
-실제 포트폴리오와 양쪽 치환 대조군 평균의 비용 후 연율 산술 평균 수익률 차이는 약 +19.23%p, 월별 차이의 HAC(3) t값은 약 4.26입니다. 이는 **CAGR 차이나 KOSPI200 대비 알파가 아닙니다.** 추가 FF3 회귀의 연율 절편 차이는 약 15.00%p(t≈4.75, 115개월)이며 이 역시 대조군 대비 차이입니다.
+The actual portfolio minus the mean two-leg control has an annualized arithmetic return difference of approximately +19.23 percentage points, paired HAC(3) t≈4.26. This is **not a CAGR difference or KOSPI200-relative alpha**. The additional FF3 annualized intercept difference is about 15.00 percentage points (t≈4.75, 115 months), again relative to controls.
 
-### 이 결과의 한계
+### Interpretation limits
 
-- 매칭은 업종·규모·ADV를 가깝게 맞추는 방식이지 업종 총비중·시장 베타를 완전히 같게 만든 것이 아닙니다.
-- 일부 종목 중복과 소수 업종 매칭 완화가 있습니다. 양쪽 치환 실험의 업종 완화는 381/1,160,000개 슬롯이고 실제 종목과의 중복 비율은 약 16.4%입니다.
-- 200회 모두 실제 전략이 높았다는 사실을 보편적인 p값이나 과적합 부재의 증거로 표현하지 않습니다.
-- 한쪽씩 제거한 성과 차이를 더해 '롱이 알파의 몇 %, 숏이 몇 %'로 나눌 수 없습니다.
-- 최근 신호월 2022년 이후 DTC 치환 비교는 HAC t≈1.43, p≈0.153으로 전체 기간보다 근거가 약합니다.
-- 사후 실험이므로 독립 OOS나 인과적 알파 분해로 부르지 않습니다.
+- Matching does not exactly equalize sector weight totals or market beta.
+- Some overlap and industry-matching relaxation remain. In the two-leg experiment, relaxations occur in 381 of 1,160,000 slots; overlap with actual selections is about 16.4%.
+- Beating all 200 controls is not a model-free p-value or proof against overfitting.
+- One-leg differences cannot be added into percentage shares of causal alpha.
+- Recent signal months from 2022 onward provide weaker DTC replacement evidence: HAC t≈1.43, two-sided p≈0.153.
+- This is retrospective attribution, not independent OOS.
 
-## 5일 체결 가능성 추정
+## Five-day capacity
 
-롱·숏 각 1,000억원, 일일 21일 평균 거래대금의 10%, 5거래일을 가정한 과거 저장 결과:
+Archived assumptions: KRW 100bn per leg, 10% of 21-day ADV per day, five trading days.
 
-| 방식 | 전체 | 롱 | 숏 | 전체 체결 추정치가 80% 미만인 달 비율 |
+| Method | Overall | Long | Short | Months with overall estimate below 80% |
 |---|---:|---:|---:|---:|
-| 과거 MV 비교 | 50.7% | 49.4% | 54.7% | 100.0% |
-| 과거 최종 혼합 | 81.0% | 81.2% | 80.2% | 39.7% |
+| MV baseline | 50.7% | 49.4% | 54.7% | 100.0% |
+| Final blend | 81.0% | 81.2% | 80.2% | 39.7% |
 
-앞의 세 수치는 전 기간 주문 금액 가중 추정치입니다. **매월 80% 이상 체결되었다는 보장은 아닙니다.** 마지막 열은 월별 전체 추정치의 80% 미만 비율입니다. 실제 대차 확보, 시장 충격, 분할 주문 중 가격 변화 및 미체결 잔량은 별도입니다.
+The first three percentages are period-wide order-value-weighted estimates. They are not monthly minimums or actual fill records. Borrow availability, endogenous impact, price changes during execution and unfilled-order P&L require separate modeling.
 
-## 재현과 OOS는 다르다
+## Sensitivity and historical blocks
 
-자동 테스트는 저장 결과가 산술적으로 맞는지 확인합니다. 독립 미래 성과를 검증하는 테스트가 아닙니다. 과거 구간 분할을 이미 여러 차례 보며 규칙을 수정했다면 그 구간은 엄밀한 의미의 새로운 외표본이 아닙니다. 다음 단계는 규칙을 고정한 미관측 기간의 평가와 실제 주문·대차 자료 검증입니다.
+The included 44-setting grid, 11 blend pairs and 66-variant anchored comparison are archived research outputs. Figures are regenerated from those snapshots; the underlying experiments are not rerun during repository preparation. See [Sensitivity](SENSITIVITY.md).
+
+## Reproduction is not OOS
+
+Passing artifact tests establishes arithmetic consistency, not independent future validity. A previously inspected later period is not untouched OOS simply because it is labeled as a later block. The next step is a genuinely unseen period with rules frozen in advance.

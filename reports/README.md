@@ -1,14 +1,14 @@
-# 최종 보고서와 발표자료
+# Reports and presentation
 
-| 자료 | 성격 |
+| Document | Description |
 |---|---|
-| [전략 보고서](Strategy_Report.pdf) | 제공된 한국어 최종 전략 보고서 26쪽. 파일명만 변경한 원본 |
-| [최종 발표자료](Final_Presentation.pdf) | 제공된 한국어 최종 발표자료 33쪽. 파일명만 변경한 원본 |
-| [Research brief](research_brief.pdf) | 현재 저장소의 집계 수치·그림·가정을 요약한 새 4쪽 연구 노트 |
-| [Team report, English archive](team_report_en.pdf) | 기존 팀 보고서의 영문 번역본 26쪽. 연락처와 기존 작성자 메타데이터를 제거한 보존용 사본 |
+| [Strategy Report](Strategy_Report.pdf) | Supplied final strategy report, 26 pages; Korean original |
+| [Final Presentation](Final_Presentation.pdf) | Supplied final presentation, 33 slides; original PDF |
+| [English Report Archive](team_report_en.pdf) | Earlier English translation, 26 pages; contact details removed |
+| [Research Brief](research_brief.pdf) | Four-page summary of the reviewed aggregate results |
 
-상단의 두 자료는 사용자가 제공한 최종본입니다. 파일명에서 QUANTIFI를 제외했으며 문서 내용·연락처·메타데이터는 변경하지 않았습니다. 원본과 SHA256이 일치함을 확인했습니다.
+The two supplied final PDFs are unchanged copies with cleaned file names. Their content, original language, contact details and metadata are preserved as requested. Source SHA256 equality was checked.
 
-영문 아카이브는 과거 산출물을 보존하기 위한 자료입니다. 문서와 집계 CSV는 버전·계산 기준에 따라 일부 도표·수치가 다를 수 있습니다. 원문 시황 서술은 이번 파일 업로드 작업에서 재검증하지 않았습니다.
+The English archive and research brief are supporting documents, not replacements for the supplied originals. Figures and metrics may differ by version or convention; check assumptions before comparing them. Original macro commentary was not revalidated during this repository update.
 
-원본 PDF는 변경하지 않았습니다. 코드·보고서 공개 범위는 공동 권리자와 데이터 공급자의 조건을 확인해야 하며, 이 저장소의 게시 작업이 별도의 재배포 라이선스를 부여하지는 않습니다.
+Team authorship and vendor terms govern redistribution; this portfolio does not grant an additional license.

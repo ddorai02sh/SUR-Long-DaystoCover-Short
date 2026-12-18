@@ -1,27 +1,37 @@
-# 검증 범위와 한계
+# Limitations
 
-## 사후 연구와 외표본
+## Retrospective selection and OOS
 
-여러 신호·파라미터·비중 방식을 같은 과거 자료에서 검토했습니다. 과거 구간을 IS/OOS로 나누었더라도, 이미 이후 구간을 보며 설계를 수정했다면 완전히 독립적인 외표본 검증은 아닙니다. 새 미관측 기간에서 규칙을 고정한 검증이 필요합니다.
+Multiple signals, parameter choices and weighting schemes were inspected on the same history. Later blocks that informed design revisions are not untouched OOS. The anchored charts are historical diagnostics, not proof that selection bias has been removed.
 
-## 체결과 손익의 차이
+## Target returns versus capacity
 
-백테스트 손익은 목표 포트폴리오가 전량 체결된다는 가정입니다. 21일 평균 거래대금 × 일일 거래량 대비 한도 × 체결 일수로 계산한 수치는 주문 소화 가능 금액의 추정치입니다. 장중 호가, 시장 충격, 지정가 미체결, 실제 대차 물량, 일별 주문 경로를 재현한 결과가 아닙니다. 추정 체결률을 실현 체결률로 표현하거나 이 값을 비용 후 실현 수익률과 결합해 단정하지 않습니다.
+Returns assume full target-weight execution. Capacity estimates use 21-day ADV × daily limit × days and do not reconstruct intraday order books, actual borrow, price impact or unfilled-order P&L. Do not combine an estimated fill fraction with target-weight returns and call the result realized performance.
 
-## 위험 추정과 업종 상한
+## Allocation implementation
 
-최소분산 기반 비중은 역공분산 해의 음수 항목을 0으로 자른 뒤 재정규화합니다. 비음수 제약 최소분산 문제를 직접 푸는 방식은 아닙니다. 업종 상한 함수는 서로 다른 업종 수가 부족할 경우 상한을 `max(설정 상한, 1/업종 수)`로 완화합니다. 따라서 코드 전체를 조건 없이 '항상 업종 30% 이하'라고 요약하면 안 됩니다.
+Inverse-covariance weights are clipped and renormalized rather than solved as an exact constrained QP. Industry caps relax to at least 1 / available industry count when necessary. A statement that the cap is always strictly 30% would be incorrect.
 
-## 데이터의 시점 일치
+## Point-in-time data
 
-업종 결측치를 현재 네이버 업종 또는 다른 월 업종으로 보완한 부분은 엄밀한 시점 일치 자료가 아닐 수 있습니다. 공시·컨센서스 정보의 실제 이용 가능 시각, 구성종목 변경일, 거래정지 및 상장폐지 처리에도 별도 점검이 필요합니다. 기존 코드는 보유 구간에서 거래가 끊긴 종목을 마지막 확인 종가 등으로 처리하는 규칙을 두며, 실제 청산 가능성을 보장하지 않습니다.
+Missing industry labels are partly filled with present-day Naver classifications or another month's records. These are not necessarily point-in-time. Forecast availability, short-balance publication lags, membership changes, trading halts and delisting exits need further verification. Last-observed-price exits do not guarantee that the shares could have been liquidated.
 
-## 비용 및 노출
+## Costs, borrow and exposure
 
-매매 비용과 대차 비용은 고정 가정입니다. 숏 매도대금의 CD91 수익도 실제 브로커 조건을 대신하지 않습니다. 대차 리콜·강제 환매, 종목별 대차료와 금융 비용을 충분히 모델링하지 않았습니다. 손절은 신호 다음 거래일 종가 청산 가정이므로 손실 상한을 보장하지 않습니다.
+Trading and borrowing costs are fixed assumptions. A CD91 rebate is not a substitute for actual broker financing terms. Stock-specific fees, recalls and forced buy-ins are incomplete. Next-close stops cannot guarantee a loss ceiling.
 
-진입 시 달러 중립은 시장 베타 중립과 다릅니다. 보유 중 가격 변화와 손절로 노출이 변할 수 있고, 공매도 금지 기간에는 롱만 보유합니다. 전체 성과를 순수한 시장중립 롱숏 성과로 표현하지 않습니다.
+Dollar-neutral entry amounts do not imply beta neutrality. Prices and stops change exposures, while ban months are long-only. The whole-sample result is not a pure continuously market-neutral record.
 
-## 성과 비교와 배포
+## Metrics and documents
 
-저장된 비교 결과는 과거 특정 데이터·구현의 집계치입니다. 월간 MDD와 일별 MDD는 다르며, 초기 NAV 포함 여부도 명시해야 합니다. 현재 검토 그래프의 TR 벤치마크는 공식 지수가 아닌 재구성 대용치입니다. 과거 보고서에는 가격지수 비교와 이전 도표가 남아 있을 수 있습니다. 이 패키지에는 과거 실험 전체와 원천 데이터가 포함되지 않습니다. 팀 공동 작업 및 외부 데이터의 공개 범위를 확인해야 합니다.
+Monthly MDD differs from daily or intraday drawdown, and the initial-NAV anchor matters. The displayed TR benchmark is a reconstructed proxy, not the official index. Archived reports may use other benchmark and chart conventions.
+
+The supplied final PDFs are preserved in their original language and form. Some older English-archive figures differ from the current reviewed CSVs. Read each artifact with its stated assumptions.
+
+## Attribution and sensitivity
+
+Matching does not equalize exact sector weight totals or beta. Control overlap and fallback matching remain. Full-sample parameter curves are not independent experiments and do not establish a future optimum. Individual-leg ablations do not add into causal shares of alpha.
+
+## Distribution
+
+This portfolio omits licensed security-level inputs and parts of the historical experiment pipeline. Team agreement and vendor terms determine the permitted redistribution scope; uploading a portfolio does not grant a new license.
