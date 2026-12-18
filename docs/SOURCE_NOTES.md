@@ -35,7 +35,7 @@ Seohyun Jang maintains this edition. Team authorship is retained, and unverified
 
 ## Supporting PDFs
 
-research_brief.pdf is a four-page summary of the reviewed aggregate results. team_report_en.pdf is an earlier English translation with contact details and old author metadata removed. That archival translation may contain older figures and conventions. The supplied final Korean documents are separate, unchanged artifacts.
+research_brief.pdf is a four-page summary of the reviewed aggregate results. The supplied final Korean documents are separate, unchanged artifacts.
 
 The original report's macro narrative was not revalidated in this editorial update. No new security-level backtest, control generation or sensitivity simulation was run; the saved-result review, arithmetic tests and visualizations were rerun.
 

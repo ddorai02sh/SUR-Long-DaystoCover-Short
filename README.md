@@ -16,8 +16,6 @@ A Korean equity long–short research project combining earnings-forecast revisi
 </tr>
 </table>
 
-<sub>Click a title or cover to open the file. The supplied final PDFs are preserved unchanged, including their original language and contact details. An <a href="reports/team_report_en.pdf">archived English report</a> is also available.</sub>
-
 > Historical research, not live performance. Portfolio returns assume full target-weight execution after modeled costs. Capacity is a separate ADV-based estimate. Retrospective checks are not independent, untouched out-of-sample evidence.
 
 ## Research question
@@ -169,7 +167,6 @@ Prepare the 15 files documented in [Data](docs/DATA.md). The [licensed-data note
 |---|---|
 | [Strategy report](reports/Strategy_Report.pdf) | Supplied final report, 26 pages, Korean original |
 | [Final presentation](reports/Final_Presentation.pdf) | Supplied final slides, 33 pages, original PDF |
-| [English report archive](reports/team_report_en.pdf) | Earlier English translation; some archived figures and conventions differ |
 | [Research brief](reports/research_brief.pdf) | Four-page summary of the reviewed aggregate results |
 | [Strategy](docs/STRATEGY.md) | Signals, weighting, costs and implementation |
 | [Sensitivity](docs/SENSITIVITY.md) | Archived grids, selected rules and limits of inference |
