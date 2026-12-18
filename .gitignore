@@ -1,0 +1,33 @@
+# Proprietary source and processed data: do not publish.
+2_raw_data/
+3_processed_data/
+data/
+*.parquet
+*.pq
+*.pkl
+*.pickle
+*.xlsx
+*.xls
+*.zip
+
+# Local environment and credentials.
+.venv/
+venv/
+.deps/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.aws/
+.jobstack/
+
+# Local generated output.
+results/local_run/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+# Direct dependencies; versions are not a frozen research environment.
+# A fresh environment must be checked before claiming exact reproduction.
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+pyarrow
+openpyxl
