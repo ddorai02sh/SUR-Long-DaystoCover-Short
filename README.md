@@ -7,7 +7,16 @@
 
 EPS 전망 수정과 공매도 커버일수로 종목을 고르고, 위험과 거래대금으로 비중을 조정한 한국 주식 롱숏 연구입니다. 이 저장소는 **어떤 신호를 썼는가**뿐 아니라 **성과와 실행 가능성 사이에서 무엇을 선택했는가**를 보여줍니다.
 
-[Research brief · PDF](reports/research_brief.pdf) · [결과 검토 노트북](notebooks/01_research_review.ipynb) · [전략 상세](docs/STRATEGY.md) · [검증과 한계](docs/VALIDATION.md) · [실행 방법](docs/REPRODUCIBILITY.md)
+[전략 보고서 · PDF](reports/Strategy_Report.pdf) · [최종 발표자료 · PDF](reports/Final_Presentation.pdf)
+
+<table>
+<tr>
+<td width="50%" align="center"><strong>전략 보고서</strong> · 26쪽<br/><br/><a href="reports/Strategy_Report.pdf"><img src="assets/strategy_report_preview.png" height="240" alt="전략 보고서 표지 — 클릭하면 PDF가 열립니다"/></a></td>
+<td width="50%" align="center"><strong>최종 발표자료</strong> · 33쪽<br/><br/><a href="reports/Final_Presentation.pdf"><img src="assets/final_presentation_preview.png" height="240" alt="최종 발표자료 표지 — 클릭하면 PDF가 열립니다"/></a></td>
+</tr>
+</table>
+
+<sub>표지 또는 제목을 누르면 PDF가 열립니다. 두 자료는 제공된 최종본이며 파일명만 정리했습니다.</sub>
 
 > Historical research, not live trading. 성과는 비용 후 **목표 비중 전량 체결** 가정이며, 체결 가능성은 ADV 기반의 별도 추정입니다. 사후 검증을 독립 OOS 성과로 제시하지 않습니다.
 
@@ -129,6 +138,8 @@ python run_backtest.py
 
 | 자료 | 내용 |
 |---|---|
+| [전략 보고서 · PDF](reports/Strategy_Report.pdf) | 제공된 한국어 최종 전략 보고서 26쪽. 내용·연락처는 원본 유지 |
+| [최종 발표자료 · PDF](reports/Final_Presentation.pdf) | 제공된 한국어 최종 발표자료 33쪽. PPT의 PDF 버전 |
 | [Research brief · PDF](reports/research_brief.pdf) | 이 저장소의 수치·그림·검증 범위를 요약한 새 연구 노트 |
 | [기존 팀 보고서 · English archive](reports/team_report_en.pdf) | 공동 산출물의 기존 영문 번역본 26쪽. 연락처와 작성자 메타데이터를 제거한 사본 |
 | [전략 상세](docs/STRATEGY.md) | 신호 산식, 비중, 비용, 실행 조건 |
@@ -136,7 +147,7 @@ python run_backtest.py
 | [검증 설계](docs/VALIDATION.md) | 대조군, 체결 추정, 최근 구간의 약한 근거 |
 | [출처·버전 안내](docs/SOURCE_NOTES.md) | 원본 코드·저장 결과·새 편집물의 구분 |
 
-기존 팀 보고서는 보존용 아카이브입니다. 과거 도표·표시 수치가 현재 검토본과 다를 수 있으므로, 현재 저장소의 성과 해석은 집계 CSV·자동 대조 결과·새 연구 노트를 기준으로 합니다.
+상단의 두 PDF는 새로 제공된 최종 산출물입니다. 별도 영문 번역본은 보존용 아카이브입니다. 문서와 코드의 버전·계산 기준이 다를 수 있으므로, 수치 비교 시 해당 자료의 가정과 출처를 함께 확인해야 합니다.
 
 ## 09. 팀과 기여
 

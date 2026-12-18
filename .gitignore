@@ -35,3 +35,5 @@ __pycache__/
 Thumbs.db
 assets/*.png
 !assets/report_preview.png
+!assets/strategy_report_preview.png
+!assets/final_presentation_preview.png

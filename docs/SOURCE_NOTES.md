@@ -1,5 +1,7 @@
 # 출처와 편집 범위
 
+- 사용자가 추가 제공한 최종 전략 보고서와 최종 발표자료는 각각 `reports/Strategy_Report.pdf`(26쪽), `reports/Final_Presentation.pdf`(33쪽)로 보관합니다. 요청에 따라 파일명에서 QUANTIFI를 제외했을 뿐 문서 내용·연락처·메타데이터는 변경하지 않았으며 원본과 SHA256이 일치합니다. 상단의 표지 미리보기는 이 두 원본 PDF의 첫 페이지를 렌더링한 것입니다.
+
 - `4_code/strategy_v8.py`와 `4_code/build_processed_data.py`: 기존 `factor_attribution_20261028/4_code/`의 파일을 내용 변경 없이 복사한 팀 프로젝트 코드입니다.
 - `results/weighting_comparison.csv`: 기존 `factor_attribution_20261028/results/actual_summary.csv`를 내용 변경 없이 복사한 집계 결과입니다. 원자료 값은 소수 단위이며 README에서 %로 변환·반올림했습니다. MDD는 초기 자본 포함 여부에 따른 차이를 구분하며 원래 값은 그대로 보존합니다.
 - README와 데이터·한계 문서, `.gitignore`, 실행 진입점은 GitHub 게시 준비를 위해 새로 작성했습니다. 공개용 정리는 AI 도구의 도움을 받았습니다. 원래 연구 코드의 개별 작성자별 기여율을 이 문서에서 추정하지 않습니다.
