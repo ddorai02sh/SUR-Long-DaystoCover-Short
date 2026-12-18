@@ -1,0 +1,5 @@
+{
+  "review_notebook": "executed successfully from included aggregate snapshots",
+  "licensed_data_notebook": "executed; full backtest explicitly skipped because inputs are excluded",
+  "new_security_level_backtest": false
+}

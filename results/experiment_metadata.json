@@ -1,0 +1,9 @@
+{
+  "trials_per_control": 200,
+  "date_start": "2016-12-29",
+  "date_end": "2026-07-31",
+  "months": 116,
+  "short_months": 86,
+  "wall_seconds": 603.9303340911865,
+  "note": "Retrospective attribution, not independent OOS. Placebos are sector/size/liquidity matched with persistent slots; empirical tails are conditional diagnostics, not model-free significance."
+}

@@ -1,0 +1,30 @@
+{
+  "months": 116,
+  "short_months": 86,
+  "long_only_months": 30,
+  "max_cost_reconciliation_error": 0.0,
+  "metrics": {
+    "equal": {
+      "CAGR": 0.2166491846744314,
+      "Sharpe": 1.082176746508679,
+      "Vol": 0.17602396980663737,
+      "MDD": -0.20121810235719317,
+      "ending_nav": 6.656795841709039
+    },
+    "minvar": {
+      "CAGR": 0.2360603048843548,
+      "Sharpe": 1.4761956915912444,
+      "Vol": 0.13579308593846232,
+      "MDD": -0.11211177680881212,
+      "ending_nav": 7.757409356515775
+    },
+    "final": {
+      "CAGR": 0.2680871093002626,
+      "Sharpe": 1.2539423396909706,
+      "Vol": 0.18701648319336184,
+      "MDD": -0.189158110142853,
+      "ending_nav": 9.933626996413288
+    }
+  },
+  "mdd_convention": "Review includes initial NAV=1; archive starts at first month-end. Minvar MDD differs."
+}

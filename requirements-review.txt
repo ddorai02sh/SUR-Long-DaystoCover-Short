@@ -1,0 +1,5 @@
+# For the saved-result notebook and figure regeneration, without licensed data.
+matplotlib>=3.8,<4
+nbformat>=5.9,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

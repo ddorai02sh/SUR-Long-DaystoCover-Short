@@ -23,6 +23,8 @@ credentials*.json
 secrets*.json
 .aws/
 .jobstack/
+.cache/
+.ipynb_checkpoints/
 
 # Local generated output.
 results/local_run/
@@ -31,3 +33,5 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+assets/*.png
+!assets/report_preview.png

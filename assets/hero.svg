@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">SUR × DTC — From signal to execution</title>
+  <desc id="desc">QUANTIFI Team 3 research. Cost-adjusted historical CAGR 26.81%, Sharpe 1.254, and estimated five-day capacity 81.0% at KRW 100 billion per leg. These are model estimates, not live performance.</desc>
+  <rect width="1200" height="360" rx="16" fill="#152130"/>
+  <rect x="0" y="0" width="10" height="360" rx="5" fill="#B14750"/>
+  <text x="48" y="48" fill="#B8C3CF" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="3">QUANTIFI / TEAM 3 / KOREAN EQUITY RESEARCH</text>
+  <text x="46" y="124" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif" font-size="59" font-weight="700">SUR × DTC</text>
+  <text x="48" y="165" fill="#E0E7EF" font-family="Segoe UI,Arial,sans-serif" font-size="25">From signal to execution.</text>
+  <text x="1152" y="99" text-anchor="end" fill="#D3DBE5" font-family="Segoe UI,Arial,sans-serif" font-size="17">Earnings revisions. Bearish positioning.</text>
+  <text x="1152" y="128" text-anchor="end" fill="#D3DBE5" font-family="Segoe UI,Arial,sans-serif" font-size="17">Portfolio risk. Trading capacity.</text>
+  <line x1="48" x2="1152" y1="194" y2="194" stroke="#3D4856"/>
+  <text x="48" y="226" fill="#AEBCCC" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="1.5">AFTER-COST CAGR</text>
+  <text x="48" y="279" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">26.81%</text>
+  <text x="442" y="226" fill="#AEBCCC" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="1.5">SHARPE / CD91 DEDUCTED</text>
+  <text x="442" y="279" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">1.254</text>
+  <text x="838" y="226" fill="#AEBCCC" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="1.5">5-DAY CAPACITY ESTIMATE</text>
+  <text x="838" y="279" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">81.0%</text>
+  <text x="48" y="326" fill="#AFBDCA" font-family="Segoe UI,Arial,sans-serif" font-size="12">2017.01–2026.08 · Target-weight backtest · Capacity: KRW 100bn per leg, 10% ADV, period-wide estimate · Not live results</text>
+</svg>

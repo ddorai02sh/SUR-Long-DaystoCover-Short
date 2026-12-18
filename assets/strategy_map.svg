@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">From stock selection to an executable portfolio</title>
+  <desc id="desc">SUR and DTC select the names. Covariance estimates and liquidity blend allocate capital. Risk limits and capacity estimates evaluate execution.</desc>
+  <rect width="1200" height="350" rx="14" fill="#F6F8FA"/>
+  <text x="32" y="39" font-family="Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="2" fill="#697384">THREE DISTINCT DECISIONS</text>
+  <rect x="30" y="64" width="345" height="247" rx="10" fill="white" stroke="#DFE4EA"/>
+  <rect x="427" y="64" width="345" height="247" rx="10" fill="white" stroke="#DFE4EA"/>
+  <rect x="824" y="64" width="345" height="247" rx="10" fill="white" stroke="#DFE4EA"/>
+  <text x="52" y="103" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#982B35">01 / SELECT</text>
+  <text x="52" y="145" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#202A38">Which stocks?</text>
+  <text x="52" y="185" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#202A38">Long: unusually strong EPS revisions</text>
+  <text x="52" y="218" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#202A38">Short: high days-to-cover</text>
+  <text x="52" y="275" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#697384">Monthly signals + retention bands</text>
+  <text x="449" y="103" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#982B35">02 / ALLOCATE</text>
+  <text x="449" y="145" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#202A38">How much capital?</text>
+  <text x="449" y="185" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#202A38">LW correlation × EWMA volatility</text>
+  <text x="449" y="218" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#202A38">Min-variance + square-root ADV</text>
+  <text x="449" y="275" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#697384">Long blend 0.65 / short blend 0.70</text>
+  <text x="846" y="103" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#982B35">03 / IMPLEMENT</text>
+  <text x="846" y="145" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#202A38">Can we trade it?</text>
+  <text x="846" y="185" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#202A38">100% long / 100% short at entry*</text>
+  <text x="846" y="218" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#202A38">Industry limits + 5-day capacity</text>
+  <text x="846" y="275" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#697384">*Long-only during short-selling bans</text>
+  <path d="M387 183 H414 M404 173 L414 183 L404 193 M784 183 H811 M801 173 L811 183 L801 193" stroke="#A4ADBA" stroke-width="2" fill="none"/>
+  <text x="32" y="334" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#697384">Stock selection, position sizing and execution feasibility answer different questions; one does not substitute for the others.</text>
+</svg>
