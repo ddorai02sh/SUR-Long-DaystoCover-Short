@@ -28,6 +28,7 @@ secrets*.json
 
 # Local generated output.
 results/local_run/
+research/results/local_run/
 __pycache__/
 *.py[cod]
 *.log

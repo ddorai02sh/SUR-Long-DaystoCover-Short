@@ -1,5 +1,7 @@
 # Reproduction paths
 
+Run the commands below from the `research/` directory: `cd research` from the repository root. Start Jupyter from this directory or open a notebook in `research/notebooks/`.
+
 ## A. Review aggregate results without licensed inputs
 
 Included CSVs contain fund-level monthly returns, costs, capacity estimates, controls and sensitivity summaries. They do not contain the licensed security-level price, EPS or short-interest panels.

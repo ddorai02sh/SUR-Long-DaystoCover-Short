@@ -1,4 +1,4 @@
-![SUR × DTC — From signal to execution](assets/hero.svg)
+![SUR × DTC — From signal to execution](research/assets/hero.svg)
 
 # SUR Long · Days-to-Cover Short
 ### From stock-selection signals to a tradable portfolio
@@ -11,8 +11,8 @@ A Korean equity long–short research project combining earnings-forecast revisi
 
 <table>
 <tr>
-<td width="50%" align="center"><strong>Strategy Report</strong><br/>26 pages · Korean original<br/><br/><a href="reports/Strategy_Report.pdf"><img src="assets/strategy_report_preview.png" height="260" alt="Strategy report cover; click to open the PDF"/></a></td>
-<td width="50%" align="center"><strong>Final Presentation</strong><br/>33 slides · PDF version<br/><br/><a href="reports/Final_Presentation.pdf"><img src="assets/final_presentation_preview.png" height="260" alt="Final presentation cover; click to open the PDF"/></a></td>
+<td width="50%" align="center"><strong>Strategy Report</strong><br/>26 pages · Korean original<br/><br/><a href="reports/Strategy_Report.pdf"><img src="research/assets/strategy_report_preview.png" height="260" alt="Strategy report cover; click to open the PDF"/></a></td>
+<td width="50%" align="center"><strong>Final Presentation</strong><br/>33 slides · PDF version<br/><br/><a href="reports/Final_Presentation.pdf"><img src="research/assets/final_presentation_preview.png" height="260" alt="Final presentation cover; click to open the PDF"/></a></td>
 </tr>
 </table>
 
@@ -30,7 +30,7 @@ Minimum-variance weights can concentrate capital in names with low estimated vol
 | <sub>How much capital?</sub> | <sub>Blend covariance-based weights with square-root average daily traded-value weights.</sub> |
 | <sub>Can the orders be absorbed?</sub> | <sub>Estimate order capacity by capital per leg, daily ADV limit and execution horizon.</sub> |
 
-![Selection, allocation and execution](assets/strategy_map.svg)
+![Selection, allocation and execution](research/assets/strategy_map.svg)
 
 ## Strategy at a glance
 
@@ -47,7 +47,7 @@ Minimum-variance weights can concentrate capital in names with low estimated vol
 | <sub>Exposure</sub> | <sub>100% long / 100% short at entry when shorting is permitted; 100% long-only during bans</sub> |
 | <sub>Stop and costs</sub> | <sub>Short +30% close trigger, cover at the next close; 25bp one-way trading cost, 3% annual borrow, CD91 proceeds rebate</sub> |
 
-The inverse-covariance solution is clipped at zero and renormalized; it is not an exact nonnegative-constrained QP. Industry weight caps are relaxed when the candidate industry count makes the stated cap infeasible. [Formulas and implementation →](docs/STRATEGY.md)
+The inverse-covariance solution is clipped at zero and renormalized; it is not an exact nonnegative-constrained QP. Industry weight caps are relaxed when the candidate industry count makes the stated cap infeasible. [Formulas and implementation →](research/docs/STRATEGY.md)
 
 ## Results
 
@@ -61,15 +61,15 @@ The inverse-covariance solution is clipped at zero and renormalized; it is not a
 
 Returns include dividends and modeled costs; Sharpe deducts CD91. MDD includes initial NAV=1. The archived first-month-end convention gives −11.02% for the minimum-variance baseline; the original CSV is preserved and both definitions are checked.
 
-![Portfolio NAV and drawdown](assets/performance.png)
+![Portfolio NAV and drawdown](research/assets/performance.png)
 
 The benchmark above is a **reconstructed KOSPI200 total-return proxy**, not the official TR index. Shaded periods are long-only ban months. The final blend is not the maximum-Sharpe portfolio: it trades some historical risk-adjusted performance for estimated capacity.
 
-![Annual holding-period returns](assets/annual_returns.png)
+![Annual holding-period returns](research/assets/annual_returns.png)
 
 ## Signal diagnostics
 
-![SUR and DTC quintile diagnostics](assets/signal_quintiles.png)
+![SUR and DTC quintile diagnostics](research/assets/signal_quintiles.png)
 
 These are archived equal-weight stock-basket diagnostics, not the after-cost portfolio. DTC bars show the stocks' long returns, **not short P&L**, over 86 observed short-active months. Higher DTC can reflect both informative bearish positioning and squeeze risk; it is not a direct measure of investor conviction.
 
@@ -82,7 +82,7 @@ At **KRW 100bn per leg**, a daily limit of **10% of 21-day ADV**, and **five tra
 | <sub>MV baseline</sub> | <sub>50.7%</sub> | <sub>49.4%</sub> | <sub>54.7%</sub> |
 | <sub>**Final blend**</sub> | <sub>**81.0%**</sub> | <sub>**81.2%**</sub> | <sub>**80.2%**</sub> |
 
-![Capacity by capital per leg](assets/capacity.png)
+![Capacity by capital per leg](research/assets/capacity.png)
 
 These are period-wide order-value-weighted estimates, **not actual fills or a minimum achieved every month**. The final portfolio's monthly overall estimate was below 80% in about 39.7% of months. Unfilled orders, market impact and actual borrow supply are not fed back into the reported return path.
 
@@ -90,7 +90,7 @@ These are period-wide order-value-weighted estimates, **not actual fills or a mi
 
 The archived attribution experiment replaces selected names with peers matched on industry, size and ADV, while retaining the same weighting rule.
 
-![Factor-selection attribution](assets/attribution.png)
+![Factor-selection attribution](research/assets/attribution.png)
 
 | <sub>Final weighting retained</sub> | <sub>Actual / median control Sharpe</sub> |
 |---|---:|
@@ -99,38 +99,38 @@ The archived attribution experiment replaces selected names with peers matched o
 | <sub>DTC selections replaced</sub> | <sub>0.863</sub> |
 | <sub>Both selections replaced</sub> | <sub>0.280</sub> |
 
-There are 200 trials per comparison and seven comparison types. Exact sector weights and beta are not identical. This is retrospective attribution, not causal alpha decomposition or independent OOS. Recent DTC replacement evidence is weaker: signal months from 2022 onward have HAC t≈1.43 and p≈0.153. [Validation design →](docs/VALIDATION.md)
+There are 200 trials per comparison and seven comparison types. Exact sector weights and beta are not identical. This is retrospective attribution, not causal alpha decomposition or independent OOS. Recent DTC replacement evidence is weaker: signal months from 2022 onward have HAC t≈1.43 and p≈0.153. [Validation design →](research/docs/VALIDATION.md)
 
 ## Sensitivity analysis
 
 ### 44 archived parameter runs
 
-![Parameter sensitivity](assets/parameter_sensitivity.png)
+![Parameter sensitivity](research/assets/parameter_sensitivity.png)
 
 Red points mark the selected v8 rules. The 44 stored rows include a repeated baseline in each of 11 parameter families. Some alternatives have higher historical Sharpe; the final design is not presented as a universal optimum. The grid covers selection fractions, signal windows, retention bands, short rebalance intervals, stops, EWMA half-life and industry constraints.
 
 ### 11 liquidity-blend pairs
 
-![Liquidity blend sensitivity](assets/blend_sensitivity.png)
+![Liquidity blend sensitivity](research/assets/blend_sensitivity.png)
 
 The selected pair is **0.65 long / 0.70 short**. In the archived tested grid, these are the first coefficients clearing an 80% period-wide estimate on the relevant leg. More liquidity weighting does not automatically improve Sharpe, and the threshold is not a monthly fill guarantee.
 
 ### 66 archived variants across historical blocks
 
-![Historical anchored comparison](assets/anchored_comparison.png)
+![Historical anchored comparison](research/assets/anchored_comparison.png)
 
-Selection on an earlier block and inspection on a later block provide a useful hindsight diagnostic. However, these blocks had already been examined during research, so this chart is **not a claim of untouched OOS performance**. [Definitions, sources and caveats →](docs/SENSITIVITY.md)
+Selection on an earlier block and inspection on a later block provide a useful hindsight diagnostic. However, these blocks had already been examined during research, so this chart is **not a claim of untouched OOS performance**. [Definitions, sources and caveats →](research/docs/SENSITIVITY.md)
 
 ## Risk profile
 
-![Rolling volatility](assets/rolling_risk.png)
+![Rolling volatility](research/assets/rolling_risk.png)
 
 Dollar neutrality at entry is not beta neutrality, and exposure drifts with prices and stops. Short-selling bans create directional long-only exposure.
 
 <details>
 <summary><strong>Show entry and month-end exposure diagnostics</strong></summary>
 
-![Entry and month-end exposure](assets/exposure.png)
+![Entry and month-end exposure](research/assets/exposure.png)
 
 </details>
 
@@ -139,6 +139,7 @@ Dollar neutrality at entry is not beta neutrality, and exposure drifts with pric
 ### Without licensed market data
 
 ~~~bash
+cd research
 python -m unittest discover -s tests -v
 python review.py
 python -m pip install -r requirements-review.txt
@@ -146,20 +147,21 @@ python scripts/build_figures.py
 python scripts/build_diagnostics.py
 ~~~
 
-- [Result-review notebook](notebooks/01_research_review.ipynb)
-- [Sensitivity-review notebook](notebooks/03_sensitivity_review.ipynb)
+- [Result-review notebook](research/notebooks/01_research_review.ipynb)
+- [Sensitivity-review notebook](research/notebooks/03_sensitivity_review.ipynb)
 
 These notebooks use included aggregate results. Their execution is **not a new security-level backtest**.
 
 ### With licensed inputs
 
 ~~~bash
+cd research
 python -m pip install -r requirements.txt
 python run_backtest.py --check-data
 python run_backtest.py
 ~~~
 
-Prepare the 15 files documented in [Data](docs/DATA.md). The [licensed-data notebook](notebooks/02_backtest_with_licensed_data.ipynb) explicitly skips the full run when inputs are absent. [Reproduction scope →](docs/REPRODUCIBILITY.md)
+Prepare the 15 files documented in [Data](research/docs/DATA.md). The [licensed-data notebook](research/notebooks/02_backtest_with_licensed_data.ipynb) explicitly skips the full run when inputs are absent. [Reproduction scope →](research/docs/REPRODUCIBILITY.md)
 
 ## Files and research notes
 
@@ -168,12 +170,12 @@ Prepare the 15 files documented in [Data](docs/DATA.md). The [licensed-data note
 | <sub>[Strategy report](reports/Strategy_Report.pdf)</sub> | <sub>Supplied final report, 26 pages, Korean original</sub> |
 | <sub>[Final presentation](reports/Final_Presentation.pdf)</sub> | <sub>Supplied final slides, 33 pages, original PDF</sub> |
 | <sub>[Research brief](reports/research_brief.pdf)</sub> | <sub>Four-page summary of the reviewed aggregate results</sub> |
-| <sub>[Strategy](docs/STRATEGY.md)</sub> | <sub>Signals, weighting, costs and implementation</sub> |
-| <sub>[Sensitivity](docs/SENSITIVITY.md)</sub> | <sub>Archived grids, selected rules and limits of inference</sub> |
-| <sub>[Validation](docs/VALIDATION.md)</sub> | <sub>Matched controls, capacity estimates and weaker recent evidence</sub> |
-| <sub>[Decisions](docs/DECISIONS.md)</sub> | <sub>Alternatives, trade-offs and unresolved questions</sub> |
-| <sub>[Limitations](docs/LIMITATIONS.md)</sub> | <sub>Data timing, execution, borrow and selection risks</sub> |
-| <sub>[Source notes](docs/SOURCE_NOTES.md)</sub> | <sub>Original artifacts versus new portfolio presentation</sub> |
+| <sub>[Strategy](research/docs/STRATEGY.md)</sub> | <sub>Signals, weighting, costs and implementation</sub> |
+| <sub>[Sensitivity](research/docs/SENSITIVITY.md)</sub> | <sub>Archived grids, selected rules and limits of inference</sub> |
+| <sub>[Validation](research/docs/VALIDATION.md)</sub> | <sub>Matched controls, capacity estimates and weaker recent evidence</sub> |
+| <sub>[Decisions](research/docs/DECISIONS.md)</sub> | <sub>Alternatives, trade-offs and unresolved questions</sub> |
+| <sub>[Limitations](research/docs/LIMITATIONS.md)</sub> | <sub>Data timing, execution, borrow and selection risks</sub> |
+| <sub>[Source notes](research/docs/SOURCE_NOTES.md)</sub> | <sub>Original artifacts versus new portfolio presentation</sub> |
 
 ## Team and contribution
 
@@ -188,17 +190,19 @@ A [team member's public archive](https://github.com/ryujiyeon02/QUANTIFI-SUR-DTC
 ## Repository structure
 
 ~~~text
-├── README.md
-├── review.py                    # Dependency-free aggregate-result audit
-├── run_backtest.py              # Original engine entry point
-├── 4_code/                     # Preserved research engine and data converter
-├── assets/                     # Report covers and result/sensitivity figures
-├── notebooks/                  # Review, licensed backtest, sensitivity
-├── docs/                       # English methods, validation and caveats
-├── reports/                    # Supplied final PDFs and supporting reports
-├── results/                    # Aggregate snapshots and archived controls
-├── scripts/                    # Rebuild result and sensitivity visualizations
-└── tests/                      # Arithmetic, schema and artifact checks
+├── README.md       # Research overview, figures and report links
+├── reports/        # Final report, presentation and supporting brief
+└── research/       # Code, notebooks, data summaries and documentation
+    ├── 4_code/
+    ├── assets/
+    ├── docs/
+    ├── notebooks/
+    ├── results/
+    ├── scripts/
+    ├── tests/
+    ├── review.py
+    ├── run_backtest.py
+    └── requirements*.txt
 ~~~
 
 **Tools:** Python · NumPy · pandas · scikit-learn · statsmodels · Matplotlib · Jupyter.
