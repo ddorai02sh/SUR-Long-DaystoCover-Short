@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
   <title id="title">SUR × DTC — From signal to execution</title>
-  <desc id="desc">QUANTIFI Team 3 research, portfolio edition by Seohyun Jang. Historical after-cost CAGR 26.81%, Sharpe 1.254, and estimated five-day capacity 81.0% at KRW 100 billion per leg. Model estimates, not live results.</desc>
+  <desc id="desc">QUANTIFI research, portfolio edition by Seohyun Jang. Historical after-cost CAGR 26.81%, Sharpe 1.254, and estimated five-day capacity 81.0% at KRW 100 billion per leg. Model estimates, not live results.</desc>
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFDFC"/><stop offset="1" stop-color="#F4ECE6"/></linearGradient>
     <clipPath id="edge"><rect width="1200" height="360" rx="18"/></clipPath>
@@ -15,7 +15,7 @@
     <text x="42" y="154" fill="#514A49" font-size="23">From signal to execution.</text>
     <text x="1158" y="93" text-anchor="end" fill="#6A5153" font-size="16">Earnings revisions · Bearish positioning</text>
     <text x="1158" y="120" text-anchor="end" fill="#6A5153" font-size="16">Portfolio risk · Trading capacity</text>
-    <text x="1158" y="156" text-anchor="end" fill="#927B77" font-size="12">Seohyun Jang / QUANTIFI Team 3</text>
+    <text x="1158" y="156" text-anchor="end" fill="#927B77" font-size="12">Seohyun Jang / QUANTIFI</text>
     <rect x="40" y="186" width="360" height="113" rx="10" fill="#FFFFFF" stroke="#E6D9D3"/>
     <rect x="420" y="186" width="360" height="113" rx="10" fill="#FFFFFF" stroke="#E6D9D3"/>
     <rect x="800" y="186" width="360" height="113" rx="10" fill="#FFFFFF" stroke="#E6D9D3"/>

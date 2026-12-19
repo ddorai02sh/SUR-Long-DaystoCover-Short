@@ -3,7 +3,7 @@
 # SUR Long · Days-to-Cover Short
 ### From stock-selection signals to a tradable portfolio
 
-**Portfolio edition maintained by Seohyun Jang · QUANTIFI, Sogang University · Team 3**
+**Portfolio edition maintained by Seohyun Jang · QUANTIFI, Sogang University**
 
 A Korean equity long–short research project combining earnings-forecast revisions, short-interest positioning, covariance-based allocation and trading-capacity estimates. This repository presents both the historical results and the decisions behind them.
 
@@ -209,7 +209,7 @@ Prepare the 15 files documented in [Data](research/docs/DATA.md). The [licensed-
 
 ## Team and contribution
 
-**Joint research:** Jiyeon Ryu · Jongwon Chae · Jaesang Lee · **Seohyun Jang** · Taeeun Kwon — QUANTIFI Team 3.
+**Joint research:** Jiyeon Ryu · Jongwon Chae · Jaesang Lee · **Seohyun Jang** · Taeeun Kwon — QUANTIFI.
 
 Strategy design, experiments, validation, interpretation and report writing were largely carried out together. This is a personal portfolio edition of that shared work, **not a claim of sole authorship**. No arbitrary individual contribution percentage is assigned.
 
