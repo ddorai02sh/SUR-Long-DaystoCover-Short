@@ -7,7 +7,11 @@
 
 A Korean equity long–short research project combining earnings-forecast revisions, short-interest positioning, covariance-based allocation and trading-capacity estimates. This repository presents both the historical results and the decisions behind them.
 
+<br>
+
 **[Strategy Report · PDF](reports/Strategy_Report.pdf)** · **[Final Presentation · PDF](reports/Final_Presentation.pdf)**
+
+<br>
 
 <table>
 <tr>
@@ -23,6 +27,8 @@ A Korean equity long–short research project combining earnings-forecast revisi
 **Does a useful stock-selection signal remain useful after portfolio risk and trading capacity are taken seriously?**
 
 Minimum-variance weights can concentrate capital in names with low estimated volatility but limited turnover. We therefore examined three separate decisions:
+
+<br>
 
 <table>
 <thead>
@@ -63,6 +69,8 @@ The inverse-covariance solution is clipped at zero and renormalized; it is not a
 
 **Holding period:** January 2017–August 2026, 116 months: 86 short-active months and 30 long-only months.
 
+<br>
+
 <table>
 <thead>
 <tr><th align="center" valign="middle"><sub>Same signals, different weighting</sub></th><th align="center" valign="middle"><sub>CAGR</sub></th><th align="center" valign="middle"><sub>Sharpe</sub></th><th align="center" valign="middle"><sub>Annual volatility</sub></th><th align="center" valign="middle"><sub>Monthly MDD</sub></th></tr>
@@ -76,9 +84,13 @@ The inverse-covariance solution is clipped at zero and renormalized; it is not a
 
 Returns include dividends and modeled costs; Sharpe deducts CD91. MDD includes initial NAV=1. The archived first-month-end convention gives −11.02% for the minimum-variance baseline; the original CSV is preserved and both definitions are checked.
 
+<br>
+
 ![Portfolio NAV and drawdown](research/assets/performance.png)
 
 The benchmark above is a **reconstructed KOSPI200 total-return proxy**, not the official TR index. Shaded periods are long-only ban months. The final blend is not the maximum-Sharpe portfolio: it trades some historical risk-adjusted performance for estimated capacity.
+
+<br>
 
 ![Annual holding-period returns](research/assets/annual_returns.png)
 
@@ -88,9 +100,13 @@ The benchmark above is a **reconstructed KOSPI200 total-return proxy**, not the 
 
 These are archived equal-weight stock-basket diagnostics, not the after-cost portfolio. DTC bars show the stocks' long returns, **not short P&L**, over 86 observed short-active months. Higher DTC can reflect both informative bearish positioning and squeeze risk; it is not a direct measure of investor conviction.
 
+<br>
+
 ## Trading capacity
 
 At **KRW 100bn per leg**, a daily limit of **10% of 21-day ADV**, and **five trading days**:
+
+<br>
 
 <table>
 <thead>
@@ -106,9 +122,13 @@ At **KRW 100bn per leg**, a daily limit of **10% of 21-day ADV**, and **five tra
 
 These are period-wide order-value-weighted estimates, **not actual fills or a minimum achieved every month**. The final portfolio's monthly overall estimate was below 80% in about 39.7% of months. Unfilled orders, market impact and actual borrow supply are not fed back into the reported return path.
 
+<br>
+
 ## Does weighting dilute the factors?
 
 The archived attribution experiment replaces selected names with peers matched on industry, size and ADV, while retaining the same weighting rule.
+
+<br>
 
 ![Factor-selection attribution](research/assets/attribution.png)
 
@@ -126,6 +146,8 @@ The archived attribution experiment replaces selected names with peers matched o
 
 There are 200 trials per comparison and seven comparison types. Exact sector weights and beta are not identical. This is retrospective attribution, not causal alpha decomposition or independent OOS. Recent DTC replacement evidence is weaker: signal months from 2022 onward have HAC t≈1.43 and p≈0.153. [Validation design →](research/docs/VALIDATION.md)
 
+<br>
+
 ## Sensitivity analysis
 
 ### 44 archived parameter runs
@@ -134,11 +156,15 @@ There are 200 trials per comparison and seven comparison types. Exact sector wei
 
 Red points mark the selected v8 rules. The 44 stored rows include a repeated baseline in each of 11 parameter families. Some alternatives have higher historical Sharpe; the final design is not presented as a universal optimum. The grid covers selection fractions, signal windows, retention bands, short rebalance intervals, stops, EWMA half-life and industry constraints.
 
+<br>
+
 ### 11 liquidity-blend pairs
 
 ![Liquidity blend sensitivity](research/assets/blend_sensitivity.png)
 
 The selected pair is **0.65 long / 0.70 short**. In the archived tested grid, these are the first coefficients clearing an 80% period-wide estimate on the relevant leg. More liquidity weighting does not automatically improve Sharpe, and the threshold is not a monthly fill guarantee.
+
+<br>
 
 ### 66 archived variants across historical blocks
 
@@ -146,11 +172,15 @@ The selected pair is **0.65 long / 0.70 short**. In the archived tested grid, th
 
 Selection on an earlier block and inspection on a later block provide a useful hindsight diagnostic. However, these blocks had already been examined during research, so this chart is **not a claim of untouched OOS performance**. [Definitions, sources and caveats →](research/docs/SENSITIVITY.md)
 
+<br>
+
 ## Risk profile
 
 ![Rolling volatility](research/assets/rolling_risk.png)
 
 Dollar neutrality at entry is not beta neutrality, and exposure drifts with prices and stops. Short-selling bans create directional long-only exposure.
+
+<br>
 
 <details>
 <summary><strong>Show entry and month-end exposure diagnostics</strong></summary>
@@ -177,6 +207,8 @@ python scripts/build_diagnostics.py
 
 These notebooks use included aggregate results. Their execution is **not a new security-level backtest**.
 
+<br>
+
 ### With licensed inputs
 
 ~~~bash
@@ -187,6 +219,8 @@ python run_backtest.py
 ~~~
 
 Prepare the 15 files documented in [Data](research/docs/DATA.md). The [licensed-data notebook](research/notebooks/02_backtest_with_licensed_data.ipynb) explicitly skips the full run when inputs are absent. [Reproduction scope →](research/docs/REPRODUCIBILITY.md)
+
+<br>
 
 ## Files and research notes
 
@@ -215,7 +249,11 @@ Strategy design, experiments, validation, interpretation and report writing were
 
 **Seohyun Jang** maintains this edition. The repository preserves the shared engine and adds an English research narrative, original visualizations, review notebooks and artifact checks. AI tools assisted with presentation and tooling. New commits are not presented as a reconstruction of the team's historical collaboration.
 
+<br>
+
 A [team member's public archive](https://github.com/ryujiyeon02/QUANTIFI-SUR-DTC-longshort) presents the same joint research separately. The narrative and charts here were prepared from the supplied local project artifacts rather than copied from that repository.
+
+<br>
 
 ## Repository structure
 
